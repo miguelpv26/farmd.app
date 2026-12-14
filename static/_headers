@@ -1,0 +1,17 @@
+# Cloudflare Pages headers. The page-level Content-Security-Policy is a <meta> tag that
+# SvelteKit writes with hashes of its inline scripts (see csp in vite.config.ts); this header
+# policy adds what a <meta> CSP can't express. Browsers enforce both.
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'none'
+
+/_app/immutable/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Font file names carry the font's version: a changed font gets a new name.
+/fonts/*.woff2
+  Cache-Control: public, max-age=31536000, immutable

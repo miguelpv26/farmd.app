@@ -1,0 +1,7 @@
+engineStrict: true
+allowBuilds:
+  esbuild: true
+# archiver 8 (deploy zip) pulls readdir-glob 3, which pins minimatch 10 (GHSA-g3hv-75wg-m249,
+# GHSA-c859-jr93-m5j4). readdir-glob 4 moved to minimatch 11; drop this once archiver does too.
+overrides:
+  readdir-glob>minimatch: ^11.0.8

@@ -1,0 +1,220 @@
+/*
+ * Design tokens. Every colour is a light-dark() pair: the light value, then the dark one.
+ * Which one applies follows the system's colour scheme, unless the theme button has set
+ * data-theme="light" or "dark" on <html> (static/theme.js, src/lib/theme.ts).
+ * Contrast ratios are light / dark.
+ */
+
+/*
+ * Jersey 20 (SIL Open Font License, static/fonts/OFL.txt), self-hosted: no request leaves the
+ * site, and the CSP's font-src stays 'self'. The layout preloads it; swap shows the fallback
+ * until it arrives. unicode-range is exactly the font's own characters, so anything it lacks
+ * (µ, arrows) comes from the fallback instead of a missing-glyph box. The file name carries
+ * the font's version and is cached as immutable (static/_headers): a new version needs a new
+ * name, here, in the preload in src/routes/+layout.svelte and in static/404.css.
+ */
+@font-face {
+	font-family: 'Jersey 20';
+	src: url('/fonts/jersey-20-v4-latin-regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: optional;
+	unicode-range:
+		U+0020-007E, U+00A0-00A3, U+00A5, U+00A7-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8, U+00BA-00BB,
+		U+00BF-00FF, U+0102, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304,
+		U+0308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122,
+		U+2212;
+}
+
+/*
+ * Bold text: Jersey 20 has no bold, and a browser's made-up one runs the letters together.
+ * This heavier cut is made from the font by scripts/heavy-font.py (one grid square wider per
+ * letter, and one more of spacing), under the same license. It answers every weight from 600
+ * to 900, so the browser never thickens the letters itself.
+ */
+@font-face {
+	font-family: 'Jersey 20';
+	src: url('/fonts/jersey-20-v4-farmd-heavy-v1.woff2') format('woff2');
+	font-weight: 600 900;
+	font-style: normal;
+	font-display: optional;
+	unicode-range:
+		U+0020-007E, U+00A0-00A3, U+00A5, U+00A7-00AB, U+00AE-00B0, U+00B4, U+00B6-00B8, U+00BA-00BB,
+		U+00BF-00FF, U+0102, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304,
+		U+0308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122,
+		U+2212;
+}
+
+/*
+ * Arial scaled to Jersey 20's width and line metrics, so the text barely moves when the font
+ * swaps in. From the font's tables: average width 0.387 em (Arial 0.448), ascent 1026 and
+ * descent 266 of 1292 units per em; the overrides are divided by size-adjust.
+ */
+@font-face {
+	font-family: 'Jersey 20 Fallback';
+	src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+	size-adjust: 86.3%;
+	ascent-override: 92%;
+	descent-override: 23.9%;
+	line-gap-override: 0%;
+}
+:root {
+	color-scheme: light dark;
+
+	--color-bg: light-dark(#fffaf0, #17130e);
+	--color-surface: light-dark(#ffffff, #211b14);
+	--color-text: light-dark(#1f1a14, #f5ecdd);
+	--color-muted: light-dark(#5f5547, #c2b5a2);
+	--color-border: light-dark(#e6dccb, #3a3127);
+	/* Edges of text boxes and dropdowns, which the border alone tells apart from the page:
+	   3.2:1 / 3.3:1 on --color-bg / --color-surface in light, 3.4:1 / 3.1:1 in dark (WCAG asks
+	   3:1). --color-border stays for decoration: cards and dividers. */
+	--color-control-border: light-dark(#9a8b74, #756753);
+	/* Sun orange, for fills, borders, rings, icons and large text: 4.1:1 on --color-bg in
+	   light (WCAG asks 3:1 for those). Too light for normal-size text, which uses the ink below. */
+	--color-accent: light-dark(#c25e00, #ffa64d);
+	/* Orange text at normal size: 5.2:1 / 9.5:1 on --color-bg, 5.4:1 / 8.8:1 on --color-surface
+	   (4.5:1 needed). */
+	--color-accent-ink: light-dark(#a85200, #ffa64d);
+	/* Text on an --color-accent fill: the logo's near-black, 4.6:1 (white only reaches 4.3:1). */
+	--color-accent-text: light-dark(#0f0903, #17130e);
+	--color-warning: light-dark(#a3200f, #ff8a7a);
+	/* The UV index on the day strip: violet, so it never reads as the orange time window over it.
+	   5.7:1 on the strip's #fff1dc in light, 7.3:1 on #2a2118 in dark (3:1 needed for a graphic). */
+	--color-uv: light-dark(#6a4bb5, #b9a2ff);
+
+	--font-body:
+		'Jersey 20', 'Jersey 20 Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: ui-monospace, 'Cascadia Code', Menlo, monospace;
+
+	/*
+	 * Type scale: five sizes, each 1.25 times the one below (a major third), so every step
+	 * reads as a deliberate level. Sized for Jersey 20, whose lowercase letters are 0.44 of
+	 * the font size (Arial's are 0.52): 20px Jersey looks like 17px Arial, the usual body
+	 * size, which is why the base is 20px and not the browser's 16px. In rem, so a browser's
+	 * own text size setting scales all of it.
+	 *   sm    16px  captions, hints, chart ticks, the footer
+	 *   base  20px  body, form labels (in the heavy cut), inputs, navigation
+	 *   lg    25px  section titles, the result's heading, the logo text, the intro on wide screens
+	 *   xl    31px  the page title on phones
+	 *   2xl   39px  the page title, the result's number
+	 */
+	--text-sm: 1rem;
+	--text-base: 1.25rem;
+	--text-lg: 1.5625rem;
+	--text-xl: 1.953rem;
+	--text-2xl: 2.441rem;
+
+	/* Line heights. This font's short lowercase needs less air than most: 1.6 would leave
+	   lines looking far apart. */
+	--leading-body: 1.4;
+	--leading-snug: 1.3; /* short notes, tooltips, the intro */
+	--leading-tight: 1.15; /* headings and one-line labels */
+
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 1rem;
+	--space-4: 1.5rem;
+	--space-5: 2.5rem;
+	--space-6: 4rem;
+
+	--radius: 0.75rem;
+	--content-width: 36rem; /* reading width: about 65 characters a line at --text-base */
+	--page-width: 72rem;
+}
+
+/* A theme picked with the button wins over the system's. */
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+/* While a modal dialog is open, the page under it stays put. The gutter keeps the scrollbar's
+   width, so the page doesn't shift sideways when it goes. */
+:root:has(dialog:modal) {
+	overflow: hidden;
+	scrollbar-gutter: stable;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--text-base);
+	line-height: var(--leading-body);
+}
+
+h1,
+h2,
+h3 {
+	line-height: var(--leading-tight);
+}
+
+/* The page title: --text-xl on phones, growing to --text-2xl. */
+h1 {
+	font-size: clamp(var(--text-xl), 5vw, var(--text-2xl));
+}
+
+a {
+	color: var(--color-accent-ink);
+}
+
+:focus-visible {
+	outline: 3px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* SvelteKit mounts into this wrapper (src/app.html); it must not affect layout. */
+.app {
+	display: contents;
+}
+
+/* Text pages keep a comfortable reading width inside the wider page. */
+.prose {
+	max-width: var(--content-width);
+}
+
+/* Form controls, shared by every component. */
+input:not([type='checkbox'], [type='radio'], [type='range']),
+select {
+	width: 100%;
+	padding: var(--space-2);
+	border: 1px solid var(--color-control-border);
+	border-radius: calc(var(--radius) / 2);
+	background: var(--color-bg);
+	color: inherit;
+	font: inherit;
+	/* What you type is content, not a label: regular, even inside a bold label. */
+	font-weight: 400;
+}
+
+/* An option that can't be picked, faded well into the background: the browser's own grey is
+   hard to tell from the rest, in dark mode above all. */
+option:disabled {
+	color: color-mix(in srgb, var(--color-text) 35%, var(--color-bg));
+}
+
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'] {
+	accent-color: var(--color-accent);
+}

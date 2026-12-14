@@ -1,0 +1,6 @@
+name = "farmd-redirect"
+main = "worker.js"
+compatibility_date = "2026-12-10"
+
+[vars]
+# No environment variables needed for this worker

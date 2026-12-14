@@ -1,0 +1,19 @@
+<!doctype html>
+<!--
+	Fallback for `/` where the Cloudflare Worker (cloudflare/worker.js) doesn't run:
+	local preview, *.pages.dev and other static hosts. It can't read Accept-Language, so it
+	picks English and offers Spanish.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow" />
+		<meta http-equiv="refresh" content="0; url=/en/" />
+		<title>FarmD</title>
+	</head>
+	<body>
+		<p><a href="/en/">FarmD in English</a></p>
+		<p lang="es"><a href="/es/">FarmD en español</a></p>
+	</body>
+</html>

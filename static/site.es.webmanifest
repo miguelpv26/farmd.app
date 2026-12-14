@@ -1,0 +1,27 @@
+{
+  "name": "FarmD",
+  "short_name": "FarmD",
+  "description": "Calculadora de vitamina D: cuánta vitamina D3 produce tu piel al Sol, y cuánto falta para quemarte.",
+  "id": "/es/",
+  "start_url": "/es/",
+  "scope": "/",
+  "lang": "es",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#fb8e3a",
+  "background_color": "#17130e",
+  "display": "standalone"
+}
